@@ -36,3 +36,4 @@
 - chain: map + faltten
 
 - fromPrevicate: chuyển một giá trị “có điều kiện” thành Option
+- alt: cung cấp một Option fallback nếu giá trị hiện tại là none. “nếu không có gì thì thử cái khác”
