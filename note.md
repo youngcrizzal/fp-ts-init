@@ -17,23 +17,34 @@
   - some(value) → có giá trị
   - none → không có giá trị
 
-- match:
-  - Giống như switch-case hay if-else, dùng để xử lý rõ ràng từng trường hợp của Option:
-  - match(() => { Xu ly case gia tri la None }, () => {Xu ly logic gia tri ton tai})
-- getOrElse: Trả về giá trị thật nếu có, hoặc mặc định nếu không có.
+- `match`:
+  - Giống như switch-case hay if-else cho 1 giá trị, dùng để xử lý rõ ràng từng trường hợp của Option
+  - match(() => { Xử lý giá trị None }, () => {Xử lý logic giá trị tồn tại})
+- `getOrElse`: Trả về giá trị thật nếu có, hoặc mặc định nếu không có.
   - getOrElse(() => defaultValue)
-- getOrElseW: Giống getOrElse nhưng:
+- `getOrElseW`: Giống getOrElse nhưng:
 
   - Cho phép trả về một kiểu khác với kiểu trong some
   - Hữu ích khi kiểu mặc định khác kiểu giá trị gốc
 
-- matchW: Tương tự match, nhưng cho phép các nhánh trả về kiểu khác nhau, và TypeScript tự suy luận kiểu kết hợp.
+- `matchW`: Tương tự match, nhưng cho phép các nhánh trả về kiểu khác nhau, và TypeScript tự suy luận kiểu kết hợp.
 
-- fromNullbale: biến đổi giá trị có kiểu giá trị A hoặc null hoặc undefined thành Option<A>
+- `fromNullbale`: biến đổi giá trị có kiểu giá trị A hoặc null hoặc undefined thành `Option<A>`
 
-- map: Biến đổi giá trị bên trong Some. Giống như Array.map – nhưng chỉ hoạt động nếu là Some.
+- `map`: Biến đổi giá trị bên trong Some. Giống như Array.map – nhưng chỉ hoạt động nếu là Some.
 
-- chain: map + faltten
+- `chain`: map + faltten
 
-- fromPrevicate: chuyển một giá trị “có điều kiện” thành Option
-- alt: cung cấp một Option fallback nếu giá trị hiện tại là none. “nếu không có gì thì thử cái khác”
+- `fromPredicate`: chuyển một giá trị “có điều kiện” thành Option
+- `alt`: cung cấp một Option fallback nếu giá trị hiện tại là none. “nếu không có gì thì thử cái khác”
+
+4. Either:
+
+- Either là một container biểu diễn hai khả năng:
+
+  - `Left<E>` → biểu thị lỗi (hoặc case thất bại).
+  - `Right<A>` → biểu thị thành công.
+
+- 👉 Khác với Option, Either giúp giữ thông tin lỗi (thay vì chỉ none).
+
+- `match`: là hàm để xử lý cả 2 nhánh Left(lỗi) và Right(thành công) 👉 Nó giống như if/else nhưng dành cho Either.
