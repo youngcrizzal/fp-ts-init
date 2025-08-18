@@ -48,3 +48,19 @@
 - 👉 Khác với Option, Either giúp giữ thông tin lỗi (thay vì chỉ none).
 
 - `match`: là hàm để xử lý cả 2 nhánh Left(lỗi) và Right(thành công) 👉 Nó giống như if/else nhưng dành cho Either.
+
+- `tryCatch`: được dùng để bọc một đoạn code có thể throw exception thành Either.
+
+  - Nếu chạy thành công → Right(result)
+  - Nếu throw lỗi → Left(error)
+
+  👉 Giúp loại bỏ try/catch imperative, thay vào đó lỗi được đưa vào Either và có thể xử lý thuần functional.
+
+- `tryCatchK`: Nếu `tryCatch` bọc một expression có thể throw,
+  thì `tryCatchK` (K = Kleisli) bọc một hàm có thể throw để biến nó thành một hàm trả về Either.
+
+  👉 Nói cách khác:
+
+  - `tryCatch`: dùng 1 lần cho 1 đoạn code.
+
+  - `tryCatchK`: tạo ra một hàm an toàn dùng lại được nhiều lần.
